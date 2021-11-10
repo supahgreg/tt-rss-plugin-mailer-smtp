@@ -2,8 +2,6 @@
 require_once __DIR__ . "/vendor/autoload.php";
 
 class mailer_smtp extends Plugin {
-	/** @var PluginHost $host */
-	private $host;
 
 	const SMTP_SERVER = "SMTP_SERVER";
 	const SMTP_LOGIN = "SMTP_LOGIN";
@@ -21,7 +19,6 @@ class mailer_smtp extends Plugin {
 	}
 
 	function init(PluginHost $host) {
-		$this->host = $host;
 
 		Config::add(self::SMTP_SERVER, "", Config::T_STRING);
 		Config::add(self::SMTP_LOGIN, "", Config::T_STRING);
