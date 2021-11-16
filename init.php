@@ -18,7 +18,7 @@ class mailer_smtp extends Plugin {
 			"https://git.tt-rss.org/fox/ttrss-mailer-smtp");
 	}
 
-	function init(PluginHost $host) {
+	function init($host) {
 
 		Config::add(self::SMTP_SERVER, "", Config::T_STRING);
 		Config::add(self::SMTP_LOGIN, "", Config::T_STRING);
@@ -30,7 +30,7 @@ class mailer_smtp extends Plugin {
 		$host->add_hook(PluginHost::HOOK_SEND_MAIL, $this);
 	}
 
-	function hook_send_mail(Mailer $mailer, $params) {
+	function hook_send_mail($mailer, $params) {
 		if (Config::get(self::SMTP_SERVER)) {
 
 			$phpmailer = new \PHPMailer\PHPMailer\PHPMailer();
@@ -102,6 +102,7 @@ class mailer_smtp extends Plugin {
 
 			return $rc ? $rc : -1;
 		}
+		return 0;
 	}
 
 	function api_version() {

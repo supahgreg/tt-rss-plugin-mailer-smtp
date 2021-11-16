@@ -20,16 +20,11 @@ class ComposerStaticInit0636c247c2a61dd624861db6e4b1c35f
         ),
     );
 
-    public static $classMap = array (
-        'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
-    );
-
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
             $loader->prefixLengthsPsr4 = ComposerStaticInit0636c247c2a61dd624861db6e4b1c35f::$prefixLengthsPsr4;
             $loader->prefixDirsPsr4 = ComposerStaticInit0636c247c2a61dd624861db6e4b1c35f::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit0636c247c2a61dd624861db6e4b1c35f::$classMap;
 
         }, null, ClassLoader::class);
     }
