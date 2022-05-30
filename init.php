@@ -15,7 +15,7 @@ class mailer_smtp extends Plugin {
 			"Sends mail via SMTP using PHPMailer. Read README.txt before enabling.",
 			"fox",
 			1,
-			"https://git.tt-rss.org/fox/ttrss-mailer-smtp");
+			"https://dev.tt-rss.org/fox/ttrss-mailer-smtp");
 	}
 
 	function init($host) {
